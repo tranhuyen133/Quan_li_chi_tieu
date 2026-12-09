@@ -1,0 +1,133 @@
+// Lược đồ cơ sở dữ liệu PostgreSQL theo đúng 6 bảng trong ERD của SRS
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Loại danh mục và giao dịch: thu hoặc chi
+enum TransactionType {
+  thu
+  chi
+}
+
+// Nguồn tạo giao dịch: nhập tay, câu tự do AI, hoặc quét hóa đơn
+enum TransactionSource {
+  manual
+  ai_text
+  receipt
+}
+
+// Trạng thái xử lý hóa đơn ảnh
+enum ReceiptStatus {
+  pending
+  confirmed
+  discarded
+}
+
+model User {
+  userId       String   @id @default(uuid()) @map("user_id") @db.Uuid
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  fullName     String   @map("full_name") @db.VarChar(255)
+  currency     String   @default("VND") @db.Char(3)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  categories       Category[]
+  transactions     Transaction[]
+  budgets          Budget[]
+  receipts         Receipt[]
+  monthlySummaries MonthlySummary[]
+
+  @@map("users")
+}
+
+model Category {
+  categoryId String          @id @default(uuid()) @map("category_id") @db.Uuid
+  // userId = null nghĩa là danh mục mặc định dùng chung cho mọi tài khoản
+  userId     String?         @map("user_id") @db.Uuid
+  name       String          @db.VarChar(100)
+  type       TransactionType
+  isHidden   Boolean         @default(false) @map("is_hidden")
+
+  user         User?         @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+
+  @@index([userId, type])
+  @@map("categories")
+}
+
+model Transaction {
+  transactionId String            @id @default(uuid()) @map("transaction_id") @db.Uuid
+  userId        String            @map("user_id") @db.Uuid
+  categoryId    String            @map("category_id") @db.Uuid
+  // Quan hệ 1 - 0..1 với Receipt: một hóa đơn chỉ tạo tối đa một giao dịch
+  receiptId     String?           @unique @map("receipt_id") @db.Uuid
+  // Số tiền lưu dạng số nguyên lớn (đơn vị đồng, > 0 kiểm tra ở tầng ứng dụng/API)
+  amount        BigInt
+  type          TransactionType
+  occurredOn    DateTime          @map("occurred_on") @db.Date
+  note          String?           @db.VarChar(255)
+  source        TransactionSource @default(manual)
+
+  user     User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [categoryId], onDelete: Restrict)
+  receipt  Receipt? @relation(fields: [receiptId], references: [receiptId], onDelete: SetNull)
+
+  @@index([userId, occurredOn])
+  @@index([userId, categoryId])
+  @@map("transactions")
+}
+
+model Receipt {
+  receiptId   String        @id @default(uuid()) @map("receipt_id") @db.Uuid
+  userId      String        @map("user_id") @db.Uuid
+  imageUrl    String        @map("image_url") @db.VarChar(500)
+  merchant    String?       @db.VarChar(255)
+  totalAmount BigInt?       @map("total_amount")
+  receiptDate DateTime?     @map("receipt_date") @db.Date
+  aiRawJson   Json?         @map("ai_raw_json") @db.JsonB
+  confidence  Float?
+  status      ReceiptStatus @default(pending)
+
+  user        User         @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  transaction Transaction?
+
+  @@index([userId, status])
+  @@map("receipts")
+}
+
+model Budget {
+  budgetId    String @id @default(uuid()) @map("budget_id") @db.Uuid
+  userId      String @map("user_id") @db.Uuid
+  categoryId  String @map("category_id") @db.Uuid
+  // Định dạng YYYY-MM
+  month       String @db.Char(7)
+  limitAmount BigInt @map("limit_amount")
+
+  user     User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [categoryId], onDelete: Cascade)
+
+  // Ràng buộc duy nhất: mỗi danh mục của một người dùng chỉ có một ngân sách mỗi tháng
+  @@unique([userId, categoryId, month])
+  @@map("budgets")
+}
+
+model MonthlySummary {
+  summaryId String   @id @default(uuid()) @map("summary_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  // Định dạng YYYY-MM
+  month     String   @db.Char(7)
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@index([userId, month])
+  @@map("monthly_summaries")
+}

@@ -1,0 +1,19 @@
+# Thư viện Node.js
+node_modules/
+
+# Biến môi trường chứa thông tin nhạy cảm (NFR-03: không commit API key)
+.env
+.env.local
+.env.*.local
+
+# Sản phẩm build
+frontend/dist/
+backend/dist/
+
+# Ảnh hóa đơn tải lên của người dùng
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Nhật ký và file hệ thống
+*.log
+.DS_Store
