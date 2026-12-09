@@ -1,6 +1,7 @@
-// Trang tổng quan sau khi đăng nhập, hiển thị thu chi tháng hiện tại và giao dịch gần đây
+// Trang tổng quan sau khi đăng nhập, hiển thị thu chi tháng hiện tại, cảnh báo ngân sách và giao dịch gần đây
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getBudgetsApi } from '../api/budgetApi.js';
 import { getTransactionsApi } from '../api/transactionApi.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
@@ -19,6 +20,7 @@ export default function DashboardPage() {
     count: 0,
   });
   const [recentTransactions, setRecentTransactions] = useState([]);
+  const [budgetAlerts, setBudgetAlerts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -27,16 +29,20 @@ export default function DashboardPage() {
       setIsLoading(true);
       setError('');
       try {
-        const data = await getTransactionsApi({ month: currentMonth });
+        const [txData, budgetData] = await Promise.all([
+          getTransactionsApi({ month: currentMonth }),
+          getBudgetsApi(currentMonth),
+        ]);
         setSummary(
-          data.summary || {
+          txData.summary || {
             totalIncome: 0,
             totalExpense: 0,
             balance: 0,
             count: 0,
           }
         );
-        setRecentTransactions((data.transactions || []).slice(0, 5));
+        setRecentTransactions((txData.transactions || []).slice(0, 5));
+        setBudgetAlerts(budgetData.alerts || []);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -48,6 +54,22 @@ export default function DashboardPage() {
 
   return (
     <div className="page-stack">
+      {budgetAlerts.length > 0 && (
+        <section className="page-stack" aria-label="Cảnh báo ngân sách tháng">
+          {budgetAlerts.map((alert) => (
+            <div
+              key={alert.categoryId}
+              className={`alert ${
+                alert.alertLevel === 'exceeded_100' ? 'alert-error' : 'alert-warning'
+              }`}
+              role="alert"
+            >
+              {alert.alertMessage}
+            </div>
+          ))}
+        </section>
+      )}
+
       <section className="card">
         <h1 className="page-title">Xin chào, {user?.fullName}</h1>
         <p className="text-muted">

@@ -1,4 +1,4 @@
-// Các hàm gọi API danh mục
+// Các hàm gọi API danh mục (FR-07)
 import { apiRequest } from './client.js';
 
 export function getCategoriesApi(params = {}) {
@@ -8,4 +8,18 @@ export function getCategoriesApi(params = {}) {
 
   const query = searchParams.toString();
   return apiRequest(`/categories${query ? `?${query}` : ''}`);
+}
+
+export function createCategoryApi(payload) {
+  return apiRequest('/categories', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export function updateCategoryApi(categoryId, payload) {
+  return apiRequest(`/categories/${categoryId}`, {
+    method: 'PATCH',
+    body: payload,
+  });
 }

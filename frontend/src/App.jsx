@@ -4,6 +4,7 @@ import AppLayout from './components/AppLayout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import PublicOnlyRoute from './components/PublicOnlyRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import BudgetsPage from './pages/BudgetsPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
@@ -27,15 +28,7 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
-              <Route
-                path="/budgets"
-                element={
-                  <StagePlaceholderPage
-                    title="Danh mục & Ngân sách"
-                    description="Chức năng danh mục và cảnh báo ngân sách 80% / 100% sẽ được triển khai ở GĐ4."
-                  />
-                }
-              />
+              <Route path="/budgets" element={<BudgetsPage />} />
               <Route
                 path="/reports"
                 element={

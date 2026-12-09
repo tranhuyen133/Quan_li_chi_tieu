@@ -452,6 +452,12 @@ a:hover {
   border: 1px solid #bbf7d0;
 }
 
+.alert-warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
 /* Bảng giao dịch trên desktop */
 .tx-table-wrapper {
   overflow-x: auto;
@@ -625,15 +631,187 @@ a:hover {
   }
 }
 
+/* Ngân sách & Danh mục (GĐ4) */
+.month-picker-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-picker-inline label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.month-picker-inline input {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.budget-form-grid,
+.category-create-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.budget-submit-wrap {
+  grid-column: span 2;
+}
+
+.budget-list,
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.budget-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.budget-item-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.budget-percent {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.progress-fill-safe {
+  background: #16a34a;
+}
+
+.progress-fill-warning {
+  background: #d97706;
+}
+
+.progress-fill-danger {
+  background: #dc2626;
+}
+
+.budget-item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.text-muted-sm {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.badge-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.badge-muted {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.category-row {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.category-row-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.category-name-hidden {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.category-rename-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.category-rename-inline input {
+  flex: 1;
+  min-width: 140px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.default-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* Tối ưu riêng cho màn hình nhỏ 360px - 640px */
 @media (max-width: 640px) {
   .tx-form-grid,
-  .filter-grid {
+  .filter-grid,
+  .budget-form-grid,
+  .category-create-grid {
     grid-template-columns: 1fr;
   }
 
   .tx-note-field,
-  .tx-submit-wrap {
+  .tx-submit-wrap,
+  .budget-submit-wrap {
     grid-column: span 1;
   }
 

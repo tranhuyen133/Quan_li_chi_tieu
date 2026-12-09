@@ -52,6 +52,7 @@ export default function TransactionsPage() {
   const [formNote, setFormNote] = useState('');
   const [formError, setFormError] = useState('');
   const [formSuccess, setFormSuccess] = useState('');
+  const [budgetAlert, setBudgetAlert] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Hộp thoại xác nhận xóa (FR-05)
@@ -153,6 +154,7 @@ export default function TransactionsPage() {
     event.preventDefault();
     setFormError('');
     setFormSuccess('');
+    setBudgetAlert(null);
 
     const parsedAmount = Number(formAmount);
     if (!Number.isInteger(parsedAmount) || parsedAmount <= 0) {
@@ -186,12 +188,16 @@ export default function TransactionsPage() {
 
     setIsSubmitting(true);
     try {
+      let responseData;
       if (editingId) {
-        await updateTransactionApi(editingId, payload);
+        responseData = await updateTransactionApi(editingId, payload);
         setFormSuccess('Đã cập nhật giao dịch thành công');
       } else {
-        await createTransactionApi(payload);
+        responseData = await createTransactionApi(payload);
         setFormSuccess('Đã thêm giao dịch thành công');
+      }
+      if (responseData?.budgetAlert) {
+        setBudgetAlert(responseData.budgetAlert);
       }
       resetForm();
       await fetchTransactions();
@@ -275,6 +281,16 @@ export default function TransactionsPage() {
         {formSuccess && (
           <div className="alert alert-success" role="status">
             {formSuccess}
+          </div>
+        )}
+        {budgetAlert && (
+          <div
+            className={`alert ${
+              budgetAlert.alertLevel === 'exceeded_100' ? 'alert-error' : 'alert-warning'
+            }`}
+            role="alert"
+          >
+            {budgetAlert.alertMessage}
           </div>
         )}
 

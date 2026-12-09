@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import prisma from '../config/prisma.js';
 import { ensureOwnership } from '../middlewares/authMiddleware.js';
+import { checkCategoryBudgetAlert } from '../utils/budgetHelper.js';
 import { AppError, asyncHandler } from '../utils/errors.js';
 import {
   getMonthDateRange,
@@ -242,6 +243,14 @@ export const createTransaction = asyncHandler(async (req, res) => {
 
   res.status(201).json({
     transaction: serializeTransaction(created),
+    budgetAlert:
+      type === 'chi'
+        ? await checkCategoryBudgetAlert({
+            userId: req.user.userId,
+            categoryId,
+            month: occurredOn.slice(0, 7),
+          })
+        : null,
   });
 });
 
@@ -297,6 +306,14 @@ export const updateTransaction = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     transaction: serializeTransaction(updated),
+    budgetAlert:
+      type === 'chi'
+        ? await checkCategoryBudgetAlert({
+            userId: req.user.userId,
+            categoryId,
+            month: occurredOn.slice(0, 7),
+          })
+        : null,
   });
 });
 
