@@ -800,8 +800,47 @@ a:hover {
   gap: 8px;
 }
 
+/* Biểu đồ báo cáo tháng (GĐ5) */
+.charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+}
+
+.chart-box-pie {
+  height: 300px;
+}
+
+.chart-box-bar {
+  height: 300px;
+}
+
+.comparison-mobile-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Tối ưu riêng cho màn hình nhỏ 360px - 640px */
 @media (max-width: 640px) {
+  .chart-box-pie,
+  .chart-box-bar {
+    height: 260px;
+  }
   .tx-form-grid,
   .filter-grid,
   .budget-form-grid,

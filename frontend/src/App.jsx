@@ -9,7 +9,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
-import StagePlaceholderPage from './pages/StagePlaceholderPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
 import TransactionsPage from './pages/TransactionsPage.jsx';
 
 export default function App() {
@@ -29,15 +29,7 @@ export default function App() {
               <Route path="/" element={<DashboardPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/budgets" element={<BudgetsPage />} />
-              <Route
-                path="/reports"
-                element={
-                  <StagePlaceholderPage
-                    title="Báo cáo tháng"
-                    description="Biểu đồ tròn, biểu đồ cột và so sánh tháng trước sẽ được triển khai ở GĐ5."
-                  />
-                }
-              />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
             </Route>
           </Route>
