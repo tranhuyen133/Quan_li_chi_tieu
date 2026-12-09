@@ -3,6 +3,8 @@ import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';
 import authRoutes from './routes/authRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
+import transactionRoutes from './routes/transactionRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import { errorHandler, notFoundHandler } from './utils/errors.js';
 
@@ -23,6 +25,8 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/transactions', transactionRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

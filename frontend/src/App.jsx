@@ -9,6 +9,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import StagePlaceholderPage from './pages/StagePlaceholderPage.jsx';
+import TransactionsPage from './pages/TransactionsPage.jsx';
 
 export default function App() {
   return (
@@ -25,15 +26,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<DashboardPage />} />
-              <Route
-                path="/transactions"
-                element={
-                  <StagePlaceholderPage
-                    title="Quản lý giao dịch"
-                    description="Chức năng thêm, sửa, xóa, lọc và tìm kiếm giao dịch sẽ được triển khai ở GĐ3."
-                  />
-                }
-              />
+              <Route path="/transactions" element={<TransactionsPage />} />
               <Route
                 path="/budgets"
                 element={

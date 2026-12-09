@@ -182,13 +182,27 @@ a:hover {
   padding: 20px;
 }
 
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-header .page-title,
+.section-header .card-title {
+  margin-bottom: 0;
+}
+
 .page-title {
   margin: 0 0 10px;
   font-size: 1.35rem;
 }
 
 .card-title {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-size: 1.05rem;
 }
 
@@ -197,10 +211,52 @@ a:hover {
   margin: 0 0 14px;
 }
 
+.text-income {
+  color: var(--color-success);
+}
+
+.text-expense {
+  color: var(--color-danger);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
 .divider {
   border: 0;
   border-top: 1px solid var(--color-border);
   margin: 18px 0;
+}
+
+/* Thẻ thống kê thu chi */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.summary-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.summary-value {
+  font-size: 1.2rem;
 }
 
 /* Biểu mẫu */
@@ -210,10 +266,43 @@ a:hover {
   gap: 14px;
 }
 
+.tx-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.tx-note-field {
+  grid-column: span 2;
+}
+
+.tx-submit-wrap {
+  grid-column: span 2;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.month-filter-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.month-filter-row input {
+  min-width: 0;
+  flex: 1;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -237,6 +326,42 @@ a:hover {
 .form-group select:focus {
   outline: 2px solid rgba(37, 99, 235, 0.25);
   border-color: var(--color-primary);
+}
+
+.input-hint {
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.toggle-btn {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.toggle-btn.active-expense {
+  background: var(--color-danger-bg);
+  border-color: #fca5a5;
+  color: var(--color-danger);
+}
+
+.toggle-btn.active-income {
+  background: var(--color-success-bg);
+  border-color: #86efac;
+  color: var(--color-success);
 }
 
 /* Nút bấm */
@@ -279,6 +404,25 @@ a:hover {
   text-decoration: none;
 }
 
+.btn-danger {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.btn-danger-outline {
+  background: #ffffff;
+  border-color: #fecaca;
+  color: var(--color-danger);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+}
+
 .btn-sm {
   padding: 6px 12px;
   font-size: 0.85rem;
@@ -306,6 +450,144 @@ a:hover {
   background: var(--color-success-bg);
   color: var(--color-success);
   border: 1px solid #bbf7d0;
+}
+
+/* Bảng giao dịch trên desktop */
+.tx-table-wrapper {
+  overflow-x: auto;
+}
+
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tx-table th,
+.tx-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.tx-table th {
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.tx-table th.text-right,
+.tx-table td.text-right {
+  text-align: right;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-income {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-expense {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* Danh sách thẻ cho di động */
+.tx-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tx-mobile-list.always-show {
+  display: flex;
+}
+
+.tx-mobile-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tx-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tx-mobile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.tx-mobile-note {
+  margin: 0;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.tx-mobile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Modal xác nhận */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.modal-message {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 /* Danh sách thông tin */
@@ -337,8 +619,32 @@ a:hover {
   font-size: 0.85rem;
 }
 
-/* Tối ưu riêng cho màn hình nhỏ 360px */
-@media (max-width: 480px) {
+@media (max-width: 900px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tối ưu riêng cho màn hình nhỏ 360px - 640px */
+@media (max-width: 640px) {
+  .tx-form-grid,
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tx-note-field,
+  .tx-submit-wrap {
+    grid-column: span 1;
+  }
+
+  .tx-table-wrapper {
+    display: none;
+  }
+
+  .tx-mobile-list {
+    display: flex;
+  }
+
   .auth-card {
     padding: 18px 16px;
   }
